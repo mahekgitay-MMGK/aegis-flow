@@ -3,7 +3,15 @@ import hashlib,re
 def make_hash(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
-
+def check_pii(text):
+    email_pattern=r"[a-z]+@[a-z]+\.[a-z]+"
+    phone_pattern=r"\d{10}"
+    if re.search(email_pattern,text):
+        return "Email PII FOUND"
+    elif re.search(phone_pattern,text):
+        return "Phone PII FOUND"
+    else:
+        "safe"
 #Recall old files
 f=open("day23_sunTest.txt","w")
 f.write("Hi\n")
