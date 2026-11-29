@@ -54,3 +54,5 @@ for line in lines:
 
 print("count",count)
 print("safe_count",safe_count)
+print("Total save",round(total_save,2))
+print("Toatl spend",round(total_spend,2))
