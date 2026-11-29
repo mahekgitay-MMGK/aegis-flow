@@ -30,3 +30,21 @@ f=open("day23_suntest.txt","r")
 lines=f.readlines()
 f.close()
 
+count=0
+safe_count=0
+seen=[]
+for line in lines:
+    line=line.strip()
+    h=make_hash(line)
+    if h in seen:
+        print(line,"---> Duplicate ")
+        count=count+1
+    else:
+        seen.append(h)
+        result=check_pii(line)
+        hidden=hide_pii(line)
+        safe_count=safe_count+1
+        print(line,"---> new --",result,"--Hidden",hidden)
+
+print("count",count)
+print("safe_count",safe_count)
