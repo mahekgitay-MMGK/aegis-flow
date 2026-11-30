@@ -10,7 +10,7 @@ Transactions group operations into a single unit. SQLite provides ACID transacti
 
 SQLite is portable, self-contained, and requires little setup or administration. It is commonly used for local application data, mobile and desktop software, prototypes, and modest workloads. A server-based database may be more suitable when many clients need centralized access, write concurrency is high, or server-side management and scaling are required.'''
 
-#Example
+'''#Example
 import sqlite3
 conn=sqlite3.connect("day24.db")
 cur=conn.cursor()
@@ -30,18 +30,18 @@ cur.execute("SELECT * FROM logs WHERE result ='Email PII'")
 rows=cur.fetchall()
 print("Email logs:",rows)
 
-conn.close()
-
+conn.close()'''
+print("\n\n\n\n\n\n\n")
 import sqlite3
 
 conn=sqlite3.connect("day24_task.db")
 cur=conn.cursor()
 
-cur.execute("CREATE TABLE IF NOT EXISIS logs (text TEXT,result TEXT)")
+cur.execute("CREATE TABLE IF NOT EXISTS logs (text TEXT,result TEXT)")
 
-cur.execute("INSERT INTO logs VALUE('Hi','safe')")
-cur.execute("INSERT INTO logs VALUE('x@y.com','Email PII')")
-cur.execute("INSERT INTO logs VALUE('9087654321','Phone PII')")
+cur.execute("INSERT INTO logs VALUES('Hi','safe')")
+cur.execute("INSERT INTO logs VALUES('x@y.com','Email PII')")
+cur.execute("INSERT INTO logs VALUES('9087654321','Phone PII')")
 conn.commit()
 
 cur.execute("SELECT * FROM logs")
