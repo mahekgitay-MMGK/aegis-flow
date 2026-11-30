@@ -32,6 +32,7 @@ lines=f.readlines()
 f.close()
 
 seen=[]
+# loop
 for line in lines:
     line=line.strip()
     h=make_hash(line)
