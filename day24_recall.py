@@ -27,7 +27,7 @@ f.write("99909\n")
 f.close()
 
 #file read
-f=open("day23_suntest.txt","r")
+f=open("day24_Recall.txt","r")
 lines=f.readlines()
 f.close()
 
