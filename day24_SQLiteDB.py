@@ -15,18 +15,18 @@ import sqlite3
 conn=sqlite3.connect("day24.db")
 cur=conn.cursor()
 
-cur.execute("CREAT TABLE IF NOT EXISIS LOGS(text TEXT, result TEXT)")
+cur.execute("CREATE TABLE IF NOT EXISTS logs(text TEXT, result TEXT)")
 
-cur.execute("INSERT INTO log VALUES('Hi','safe')")
-cur.execute("INSERT INTO log VALUES('a@test.com','Email PII')")
-cur.execute("INSERT INTO log VALUES('0987654321','phone PII')")
+cur.execute("INSERT INTO logs VALUES('Hi','safe')")
+cur.execute("INSERT INTO logs VALUES('a@test.com','Email PII')")
+cur.execute("INSERT INTO logs VALUES('0987654321','phone PII')")
 conn.commit()
 
-cur.execute("SELECT * FORM logs")
+cur.execute("SELECT * FROM logs")
 rows=cur.fetchall()
 print("ALL logs:",rows)
 
-cur.excute("SELECT * FORM logs WHERE result ='Email PII'")
+cur.execute("SELECT * FROM logs WHERE result ='Email PII'")
 rows=cur.fetchall()
 print("Email logs:",rows)
 
