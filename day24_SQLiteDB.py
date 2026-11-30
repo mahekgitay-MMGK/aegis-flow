@@ -31,3 +31,24 @@ rows=cur.fetchall()
 print("Email logs:",rows)
 
 conn.close()
+
+import sqlite3
+
+conn=sqlite3.connect("day24_task.db")
+cur=conn.cursor()
+
+cur.execute("CREATE TABLE IF NOT EXISIS logs (text TEXT,result TEXT)")
+
+cur.execute("INSERT INTO logs VALUE('Hi','safe')")
+cur.execute("INSERT INTO logs VALUE('x@y.com','Email PII')")
+cur.execute("INSERT INTO logs VALUE('9087654321','Phone PII')")
+conn.commit()
+
+cur.execute("SELECT * FROM logs")
+rows=cur.fetchall()
+print("All Log",rows)
+
+cur.execute("SELECT* FROM logs WHERE result='Email PII'")
+rows=cur.fetchall()
+print("Email logs",rows)
+conn.close()
