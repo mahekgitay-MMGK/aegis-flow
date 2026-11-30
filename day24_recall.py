@@ -6,6 +6,7 @@ def hide_pii(text):
     text=re.sub(r"[a-z]+@[a-z]+\.[a-z]+","***@gmail.com",text)
     text=re.sub(r"\d{10}","**********",text)
     return text
+#Check PII
 def check_pii(text):
     email_pattern=r"[a-z]+@[a-z]+\.[a-z]+"
     phone_pattern=r"\d{10}"
