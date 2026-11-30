@@ -16,6 +16,7 @@ def check_pii(text):
         return "Phone PII FOUND"
     else:
         return "safe"
+# Make file
 f=open("day24_Recall.txt","w")
 f.write("Hi\n")
 f.write("a@test.com\n")
