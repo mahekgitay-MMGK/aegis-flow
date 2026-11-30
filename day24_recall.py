@@ -1,6 +1,7 @@
 import hashlib,re
 def make_hash(text):
     return hashlib.sha256(text.encode()).hexdigest()
+#Hidden pii
 def hide_pii(text):
     text=re.sub(r"[a-z]+@[a-z]+\.[a-z]+","***@gmail.com",text)
     text=re.sub(r"\d{10}","**********",text)
