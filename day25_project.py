@@ -109,3 +109,29 @@ with open("pii_records.txt", "r", encoding="utf-8") as file:
                 print(f"Duplicate email on line {line_number}: {email}")
             else:
                 seen_emails.add(email)
+
+# For-loop and line-processing theory:
+# A for loop processes each item in a sequence one at a time.
+# `for line in file` reads each line from the file in order.
+# `enumerate(file, start=1)` provides both a line number and its contents.
+# `line.strip()` returns a copy with leading/trailing whitespace removed,
+# including the newline at the end; it does not change `line` itself.
+# `seen_phones` and `seen_emails` are sets that remember values already found.
+# Checking membership with `in` detects a duplicate, and `add()` records a new value.
+
+# Mini project: detect and redact PII from records before sharing them.
+# This pattern-based example handles emails and 10-digit phone numbers only;
+# it is not a substitute for reviewing data for other kinds of PII.
+def redact_record(record):
+    redacted = re.sub(
+        r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
+        "[EMAIL]",
+        record,
+    )
+    redacted = re.sub(r"\b\d{10}\b", "[PHONE]", redacted)
+    return redacted
+
+
+print("\nRedacted records for sharing:")
+for record in pii_lines:
+    print(redact_record(record))
