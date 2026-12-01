@@ -75,6 +75,9 @@ print("Customer [NAME] called from [EMAIL] about order [ID]")
 # Reading each line allows duplicate phone numbers and email addresses to be found.
 # The with statement automatically closes the file after processing.
 
+# The re module provides regular expressions for searching and matching text patterns.
+# It can find PII such as email addresses and 10-digit phone numbers.
+# re.findall() searches a string and returns all matches for a pattern.
 import re
 
 pii_lines = [
