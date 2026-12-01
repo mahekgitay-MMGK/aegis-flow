@@ -4,16 +4,29 @@
 # Extended mini project: detect PII, redact it, hash records for duplicate
 # detection, and store the original and redacted text in a SQLite database.
 # The database contains unredacted input, so protect it like any sensitive file.
-import sqlite3
+
+import hashlib  # Provides functions for creating SHA-256 hashes.
+import re       # Provides regular-expression search and substitution functions.
+import sqlite3  # Provides SQLite database support.
+
+
+def make_hash(text):
+    """Return a stable SHA-256 hash for comparing text records."""
+    # Encode text as bytes because SHA-256 accepts bytes, not normal strings.
+    encoded_text = text.encode("utf-8")
+    # hexdigest() converts the binary hash into readable hexadecimal text.
+    return hashlib.sha256(encoded_text).hexdigest()
 
 
 def hide_pii(text):
     """Mask simple email and 10-digit phone patterns in a string."""
+    # Search for an email address and replace every match with [EMAIL].
     text = re.sub(
         r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
         "[EMAIL]",
         text,
     )
+    # Search for exactly 10 digits bounded by word boundaries and redact them.
     return re.sub(r"\b\d{10}\b", "[PHONE]", text)
 
 
@@ -21,6 +34,8 @@ def check_pii(text):
     """Report whether the supported email or phone patterns were found."""
     email_pattern = r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
     phone_pattern = r"\b\d{10}\b"
+
+    # Check email first, since both checks are not run together in this function.
     if re.search(email_pattern, text):
         return "Email PII FOUND"
     if re.search(phone_pattern, text):
@@ -30,20 +45,23 @@ def check_pii(text):
 
 def log_message(message):
     """Append one processing result to a text log."""
+    # "a" means append, "utf-8" supports Unicode text, and newline starts a new log line.
     with open("day22_projectLog.txt", "a", encoding="utf-8") as file:
         file.write(message + "\n")
 
 
 # Write sample input, then read all rows for processing.
+# A new file is created each run, so the sample always starts fresh.
 sample_lines = ["hi", "x@y.com", "9999999999", "hi", "1111"]
 with open("day24_miniProject.txt", "w", encoding="utf-8") as file:
     file.writelines(line + "\n" for line in sample_lines)
 
 with open("day24_miniProject.txt", "r", encoding="utf-8") as file:
-    lines = file.readlines()
+    lines = file.readlines()  # Each list item is one line, including its newline.
 
-# The hash is used only to compare records; it does not encrypt or redact them.
+# Track which hashes were already processed during this run.
 seen_hashes = set()
+# Accumulators use floats here only to represent dollar values consistently.
 total_save = 0.0
 total_spend = 0.0
 duplicate_count = 0
@@ -57,10 +75,13 @@ with sqlite3.connect("day24_miniProject.db") as connection:
     )
 
     for line in lines:
+        # Remove leading/trailing whitespace, especially the newline character.
         line = line.strip()
+        # Hash a line so it can be compared in memory without storing another set of text.
         record_hash = make_hash(line)
 
         if record_hash in seen_hashes:
+            # This record appeared earlier, so do not process or insert it again.
             duplicate_count += 1
             total_save += 0.05
             message = f"{line} ---> DUPLICATE SAVE 0.05"
@@ -71,26 +92,45 @@ with sqlite3.connect("day24_miniProject.db") as connection:
             )
             continue
 
+        # Record hashes are retained only for duplicate detection in this run.
         seen_hashes.add(record_hash)
         status = check_pii(line)
         hidden = hide_pii(line)
         processed_count += 1
         total_spend += 0.05
         print(f"{line} -- New spend 0.05 -- {status} -- Hidden --> {hidden}")
+
+        # Store the status totals and redacted text in the append-only text log.
         log_message(
             f"line: {line}, total spend: {total_spend:.2f}, "
             f"result: {status}, hidden: {hidden}, "
             f"processed count: {processed_count}"
         )
+
+        # Question marks are SQL placeholders; SQLite replaces them safely.
         cursor.execute(
             "INSERT INTO logs (text, result) VALUES (?, ?)", (line, hidden)
         )
 
+    # Commit pending inserts to permanently save them in the SQLite database.
     connection.commit()
     cursor.execute("SELECT text, result FROM logs")
     print("ALL logs:", cursor.fetchall())
 
+# Final totals are rounded only for display; the counters themselves remain exact.
 print("Total save:", round(total_save, 2))
 print("Total spend:", round(total_spend, 2))
 print("Duplicate count:", duplicate_count)
 print("Processed count:", processed_count)
+
+# Example output for a fresh database:
+# hi -- New spend 0.05 -- Safe -- Hidden --> hi
+# x@y.com -- New spend 0.05 -- Email PII FOUND -- Hidden --> [EMAIL]
+# 9999999999 -- New spend 0.05 -- Phone PII FOUND -- Hidden --> [PHONE]
+# hi ---> DUPLICATE SAVE 0.05
+# 1111 -- New spend 0.05 -- Safe -- Hidden --> 1111
+# ALL logs: [('hi', 'hi'), ('x@y.com', '[EMAIL]'), ('9999999999', '[PHONE]), ('1111', '1111')]
+# Total save: 0.05
+# Total spend: 0.2
+# Duplicate count: 1
+# Processed count: 4
