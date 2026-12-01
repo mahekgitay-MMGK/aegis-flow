@@ -185,3 +185,33 @@ print("Processed count:", processed_count)
 # Total spend: 0.2
 # Duplicate count: 1
 # Processed count: 4
+
+# INTERVIEW EXPLANATION
+# ---------------------
+# This project is a small PII-processing pipeline. It reads records from a text
+# file, detects and redacts supported PII, identifies exact duplicate records,
+# and stores results in a SQLite database.
+#
+# SHA-256 is used to create a stable hash of each record. Identical text produces
+# the same hash, so a set can detect duplicates during one run without storing a
+# second copy of the record in that set. A hash is not encryption or a security
+# control against guessing ordinary, low-entropy inputs.
+#
+# Regular expressions handle email and 10-digit phone detection. re.search()
+# reports whether PII exists, while re.sub() replaces matches with [EMAIL] or
+# [PHONE]. Detection is intentionally limited and should not be considered
+# complete PII protection.
+#
+# The sample file is reset and rewritten on every run, then read one line at a
+# time. Each line is stripped, hashed, and checked against seen_hashes. A duplicate
+# adds to the saved total; a new record adds to the spend total and is processed.
+#
+# SQLite parameterized inserts keep record content separate from the SQL command.
+# Each row stores the original text and redacted text. The text log also stores
+# original input, so both outputs need appropriate access controls or should avoid
+# storing originals in production.
+#
+# Key trade-offs are exact-match deduplication, in-memory hash tracking that does
+# not persist across runs, a simple regex, and floats used only for example totals.
+# Production systems would need persisted deduplication, stronger PII detection,
+# and Decimal or integer cents for exact monetary calculations.
