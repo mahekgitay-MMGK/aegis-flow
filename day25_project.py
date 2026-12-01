@@ -1,6 +1,4 @@
 
-
-
 # Extended mini project: detect PII, redact it, hash records for duplicate
 # detection, and store the original and redacted text in a SQLite database.
 # The database contains unredacted input, so protect it like any sensitive file.
@@ -56,123 +54,130 @@
 # them or avoid storing originals. These regexes detect only limited PII forms;
 # redaction is not a guarantee of anonymity.
 
-import hashlib  # Provides functions for creating SHA-256 hashes.
-import re       # Provides regular-expression search and substitution functions.
-import sqlite3  # Provides SQLite database support.
+import hashlib
+import re
+import sqlite3
+
+
+# File and database configuration.
+SAMPLE_FILE = "day24_miniProject.txt"
+DATABASE_FILE = "day24_miniProject.db"
+LOG_FILE = "day22_projectLog.txt"
+SAMPLE_LINES = ["hi", "x@y.com", "9999999999", "hi", "1111"]
+
+EMAIL_PATTERN = r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
+PHONE_PATTERN = r"\b\d{10}\b"
 
 
 def make_hash(text):
     """Return a stable SHA-256 hash for comparing text records."""
-    # Encode text as bytes because SHA-256 accepts bytes, not normal strings.
     encoded_text = text.encode("utf-8")
-    # hexdigest() converts the binary hash into readable hexadecimal text.
     return hashlib.sha256(encoded_text).hexdigest()
 
 
 def hide_pii(text):
-    """Mask simple email and 10-digit phone patterns in a string."""
-    # Search for an email address and replace every match with [EMAIL].
-    text = re.sub(
-        r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b",
-        "[EMAIL]",
-        text,
-    )
-    # Search for exactly 10 digits bounded by word boundaries and redact them.
-    return re.sub(r"\b\d{10}\b", "[PHONE]", text)
+    """Mask supported email and 10-digit phone patterns."""
+    text = re.sub(EMAIL_PATTERN, "[EMAIL]", text)
+    return re.sub(PHONE_PATTERN, "[PHONE]", text)
 
 
 def check_pii(text):
     """Report whether the supported email or phone patterns were found."""
-    email_pattern = r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b"
-    phone_pattern = r"\b\d{10}\b"
-
-    # Check email first, since both checks are not run together in this function.
-    if re.search(email_pattern, text):
+    if re.search(EMAIL_PATTERN, text):
         return "Email PII FOUND"
-    if re.search(phone_pattern, text):
+    if re.search(PHONE_PATTERN, text):
         return "Phone PII FOUND"
     return "Safe"
 
 
 def log_message(message):
-    """Append one processing result to a text log."""
-    # "a" means append, "utf-8" supports Unicode text, and newline starts a new log line.
-    with open("day22_projectLog.txt", "a", encoding="utf-8") as file:
+    """Append one processing result to the text log."""
+    with open(LOG_FILE, "a", encoding="utf-8") as file:
         file.write(message + "\n")
 
 
-# Write sample input, then read all rows for processing.
-# A new file is created each run, so the sample always starts fresh.
-sample_lines = ["hi", "x@y.com", "9999999999", "hi", "1111"]
-with open("day24_miniProject.txt", "w", encoding="utf-8") as file:
-    file.writelines(line + "\n" for line in sample_lines)
+def reset_and_read_sample():
+    """Reset the sample file and return its lines as a list."""
+    with open(SAMPLE_FILE, "w", encoding="utf-8") as file:
+        file.writelines(line + "\n" for line in SAMPLE_LINES)
 
-with open("day24_miniProject.txt", "r", encoding="utf-8") as file:
-    lines = file.readlines()  # Each list item is one line, including its newline.
+    with open(SAMPLE_FILE, "r", encoding="utf-8") as file:
+        return file.readlines()
 
-# Track which hashes were already processed during this run.
-seen_hashes = set()
-# Accumulators use floats here only to represent dollar values consistently.
-total_save = 0.0
-total_spend = 0.0
-duplicate_count = 0
-processed_count = 0
 
-# Parameterized SQL values keep record contents separate from the SQL command.
-with sqlite3.connect("day24_miniProject.db") as connection:
-    cursor = connection.cursor()
-    cursor.execute(
-        "CREATE TABLE IF NOT EXISTS logs (text TEXT, result TEXT)"
-    )
+def process_records(lines):
+    """Deduplicate, inspect, redact, log, and store the input records."""
+    seen_hashes = set()
+    total_save = 0.0
+    total_spend = 0.0
+    duplicate_count = 0
+    processed_count = 0
 
-    for line in lines:
-        # Remove leading/trailing whitespace, especially the newline character.
-        line = line.strip()
-        # Hash a line so it can be compared in memory without storing another set of text.
-        record_hash = make_hash(line)
+    with sqlite3.connect(DATABASE_FILE) as connection:
+        cursor = connection.cursor()
+        cursor.execute("CREATE TABLE IF NOT EXISTS logs (text TEXT, result TEXT)")
 
-        if record_hash in seen_hashes:
-            # This record appeared earlier, so do not process or insert it again.
-            duplicate_count += 1
-            total_save += 0.05
-            message = f"{line} ---> DUPLICATE SAVE 0.05"
-            print(message)
+        for line in lines:
+            line = line.strip()
+            record_hash = make_hash(line)
+
+            if record_hash in seen_hashes:
+                duplicate_count += 1
+                total_save += 0.05
+                print(f"{line} ---> DUPLICATE SAVE 0.05")
+                log_message(
+                    f"line: {line}, total save: {total_save:.2f}, "
+                    f"duplicate count: {duplicate_count}"
+                )
+                continue
+
+            seen_hashes.add(record_hash)
+            status = check_pii(line)
+            hidden = hide_pii(line)
+            processed_count += 1
+            total_spend += 0.05
+
+            print(f"{line} -- New spend 0.05 -- {status} -- Hidden --> {hidden}")
             log_message(
-                f"line: {line}, total save: {total_save:.2f}, "
-                f"duplicate count: {duplicate_count}"
+                f"line: {line}, total spend: {total_spend:.2f}, "
+                f"result: {status}, hidden: {hidden}, "
+                f"processed count: {processed_count}"
             )
-            continue
 
-        # Record hashes are retained only for duplicate detection in this run.
-        seen_hashes.add(record_hash)
-        status = check_pii(line)
-        hidden = hide_pii(line)
-        processed_count += 1
-        total_spend += 0.05
-        print(f"{line} -- New spend 0.05 -- {status} -- Hidden --> {hidden}")
+            cursor.execute(
+                "INSERT INTO logs (text, result) VALUES (?, ?)",
+                (line, hidden),
+            )
 
-        # Store the status totals and redacted text in the append-only text log.
-        log_message(
-            f"line: {line}, total spend: {total_spend:.2f}, "
-            f"result: {status}, hidden: {hidden}, "
-            f"processed count: {processed_count}"
-        )
+        connection.commit()
+        cursor.execute("SELECT text, result FROM logs")
+        print("ALL logs:", cursor.fetchall())
 
-        # Question marks are SQL placeholders; SQLite replaces them safely.
-        cursor.execute(
-            "INSERT INTO logs (text, result) VALUES (?, ?)", (line, hidden)
-        )
+    return {
+        "total_save": total_save,
+        "total_spend": total_spend,
+        "duplicate_count": duplicate_count,
+        "processed_count": processed_count,
+    }
 
-    # Commit pending inserts to permanently save them in the SQLite database.
-    connection.commit()
-    cursor.execute("SELECT text, result FROM logs")
-    print("ALL logs:", cursor.fetchall())
 
-# Final totals are rounded only for display; the counters themselves remain exact.
-print("Total save:", round(total_save, 2))
-print("Total spend:", round(total_spend, 2))
-print("Duplicate count:", duplicate_count)
-print("Processed count:", processed_count)
+def print_summary(totals):
+    """Display the final processing totals."""
+    print("Total save:", round(totals["total_save"], 2))
+    print("Total spend:", round(totals["total_spend"], 2))
+    print("Duplicate count:", totals["duplicate_count"])
+    print("Processed count:", totals["processed_count"])
+
+
+def main():
+    """Run the PII-processing pipeline."""
+    lines = reset_and_read_sample()
+    totals = process_records(lines)
+    print_summary(totals)
+
+
+if __name__ == "__main__":
+    main()
 
 # Example output for a fresh database:
 # hi -- New spend 0.05 -- Safe -- Hidden --> hi
