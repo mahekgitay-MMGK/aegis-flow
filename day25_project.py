@@ -5,6 +5,57 @@
 # detection, and store the original and redacted text in a SQLite database.
 # The database contains unredacted input, so protect it like any sensitive file.
 
+# PYTHON CONCEPTS USED IN THIS PROGRAM
+# ------------------------------------
+# Comments (lines beginning with #) explain code to readers; Python ignores them.
+# Imports load modules: hashlib provides hashing, re provides regular-expression
+# text operations, and sqlite3 provides access to SQLite databases. The dot
+# syntax, such as hashlib.sha256, accesses a module's function or attribute.
+#
+# Functions are reusable blocks declared with def. Parameters receive inputs,
+# and return sends a result to the caller. Triple-quoted docstrings describe a
+# function. Variables such as text and status refer to values. Python infers
+# their types: this program uses strings, integers, floats, lists, and a set.
+#
+# Strings hold text. encode("utf-8") turns a string into bytes because SHA-256
+# accepts bytes; hexdigest() returns the hash as hexadecimal text. A hash can
+# compare identical records without keeping a second copy of their text, but
+# this plain hash is neither encryption nor protection from guessing inputs.
+#
+# Regular expressions describe text patterns. re.sub(pattern, replacement,
+# text) replaces matches, while re.search(pattern, text) checks for a match.
+# In these patterns, \b is a word boundary, \d is a digit, {10} means ten
+# repetitions, and square brackets specify allowed characters. The email
+# expression is intentionally simple and does not cover every valid address.
+#
+# if/else statements make decisions based on conditions. A successful search
+# is truthy and no match is falsey. The for loop processes each line. strip()
+# removes surrounding whitespace, including its newline. The set seen_hashes
+# stores unique hashes; membership testing detects a duplicate, add() remembers
+# a new one, and continue skips to the next loop iteration. Lists preserve an
+# ordered collection. += updates a variable; counters are integers, while the
+# example money totals are floats (Decimal is usually better for exact money).
+#
+# Files are opened with open(path, mode, encoding=...). "w" writes from scratch,
+# "r" reads, and "a" appends. with is a context manager that closes the file
+# automatically. readlines() returns a list of lines; writelines() writes an
+# iterable of strings. The generator expression in writelines supplies each
+# sample line with a newline. Thus the sample input file is reset every run.
+#
+# SQLite connect() opens a database; the with block manages its transaction and
+# closes the connection. A cursor executes SQL. CREATE TABLE IF NOT EXISTS
+# creates the table when needed. In INSERT, ? placeholders keep data separate
+# from SQL syntax; the tuple supplies those values safely. commit() saves
+# changes, SELECT reads rows, and fetchall() returns them as a list of tuples.
+# The database persists across runs, but seen_hashes exists only during this run.
+#
+# print() displays output. An f-string (f"...") inserts expressions in braces;
+# :.2f formats a number to two decimal places, and round() rounds a value.
+# log_message() is a helper that appends a result to a text log. Note that both
+# the database and log currently retain original, unredacted input. Protect
+# them or avoid storing originals. These regexes detect only limited PII forms;
+# redaction is not a guarantee of anonymity.
+
 import hashlib  # Provides functions for creating SHA-256 hashes.
 import re       # Provides regular-expression search and substitution functions.
 import sqlite3  # Provides SQLite database support.
