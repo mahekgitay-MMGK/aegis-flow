@@ -68,3 +68,41 @@ text = "Customer John called from john@example.com about order 12345"
 print(text)
 print("PII should be hidden before sharing:")
 print("Customer [NAME] called from [EMAIL] about order [ID]")
+
+# File write and read theory:
+# "w" mode creates a file or replaces its existing contents.
+# "r" mode opens a file for reading without changing its contents.
+# Reading each line allows duplicate phone numbers and email addresses to be found.
+# The with statement automatically closes the file after processing.
+
+import re
+
+pii_lines = [
+    "John, john@example.com, 9876543210",
+    "Mary, mary@example.com, 9123456780",
+    "Duplicate PII, john@example.com, 9876543210",
+]
+
+with open("pii_records.txt", "w", encoding="utf-8") as file:
+    for line in pii_lines:
+        file.write(line + "\n")
+
+seen_phones = set()
+seen_emails = set()
+
+with open("pii_records.txt", "r", encoding="utf-8") as file:
+    for line_number, line in enumerate(file, start=1):
+        phones = re.findall(r"\b\d{10}\b", line)
+        emails = re.findall(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b", line)
+
+        for phone in phones:
+            if phone in seen_phones:
+                print(f"Duplicate phone on line {line_number}: {phone}")
+            else:
+                seen_phones.add(phone)
+
+        for email in emails:
+            if email in seen_emails:
+                print(f"Duplicate email on line {line_number}: {email}")
+            else:
+                seen_emails.add(email)
