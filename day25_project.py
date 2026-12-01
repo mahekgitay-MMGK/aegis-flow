@@ -24,6 +24,15 @@ text = "Customer John called from john@example.com about order 12345"
 print(text)
 print("PII should be hidden before sharing:")
 print("Customer [NAME] called from [EMAIL] about order [ID]")
+
+# Hashing theory:
+# hashlib provides secure hash functions. A hash is a one-way digest,
+# useful for checking data integrity; it is not encryption or redaction.
+import hashlib
+
+
+def make_hash(text):
+	return hashlib.sha256(text.encode("utf-8")).hexdigest()
 # Hidden PII Theory
 
 # PII means Personally Identifiable Information.
