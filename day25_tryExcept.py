@@ -48,3 +48,5 @@ except:
     print("cannot divide by zero - using 0")
     x = 0
     print(x)
+
+### MINI PROJECT
