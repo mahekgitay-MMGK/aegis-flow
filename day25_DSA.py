@@ -2,6 +2,7 @@ try:
     f=open("day25_dsa.txt","r")
     lines=f.readlines()
     f.close()
+    print("Count:", len(lines))
     print("File found")
     
 except:
