@@ -69,4 +69,8 @@ except:
     f.write("hi\n")
     f.write("1111\n")
     f.close()
-    
+    lines=["hi","x@y.com","9999999999","hi","1111"]
+for line in lines:
+    line=line.strip()
+    hidden=hide_pii(line)
+    print(line,"Hidden-->",hidden)
