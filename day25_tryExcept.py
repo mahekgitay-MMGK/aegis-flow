@@ -1,0 +1,22 @@
+# Try-Except Theory
+
+# Exception handling allows a program to respond to errors gracefully.
+#
+# try block:
+#   Contains statements that might raise an exception.
+#
+# except block:
+#   Handles a matching exception raised in the try block. Multiple
+#   except blocks can handle different exception types.
+#
+# else block:
+#   Runs only when the try block completes without an exception.
+#
+# finally block:
+#   Always runs after try/except processing, whether an exception occurred
+#   or not. It is commonly used for cleanup, such as closing a file.
+#
+# Flow summary:
+# - An exception in try transfers control to a matching except block.
+# - If try succeeds, except is skipped and else runs.
+# - finally runs in either case.
