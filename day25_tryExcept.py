@@ -29,3 +29,22 @@ except:
     print("cannot divide by zero - using 0")
     x = 0
     print(x)
+
+## Task
+try:
+    f=open("day25_tryExcept.txt","r")
+    print("File opened successfully")
+    f.close()
+except:
+    print("Error opening file")
+    f=open("day25_tryExcept.txt","w")
+    f.write("hello\n")
+    f.close()
+    print("File created successfully")
+try:
+    x=10/0
+    print(x)
+except:
+    print("cannot divide by zero - using 0")
+    x = 0
+    print(x)
