@@ -20,3 +20,12 @@
 # - An exception in try transfers control to a matching except block.
 # - If try succeeds, except is skipped and else runs.
 # - finally runs in either case.
+
+#Example:
+try:
+    x=10/0
+    print(x)
+except:
+    print("cannot divide by zero - using 0")
+    x = 0
+    print(x)
