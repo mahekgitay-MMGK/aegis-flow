@@ -89,12 +89,12 @@ try:
 except:
     f=open("day25_miniProject.txt","w")
     f.write("hi\n")
-    f.write("x@y.com\n")
-    f.write("9999999999\n")
+    f.write("a@test.com\n")
+    f.write("9087654321\n")
     f.write("hi\n")
-    f.write("1111\n")
+    f.write("Hello\n")
     f.close()
-    lines=["hi","x@y.com","9999999999","hi","1111"]
+    lines=["hi","a@test.com","9087654321","hi","Hello"]
 for line in lines:
     line=line.strip()
     hidden=hide_pii(line)
