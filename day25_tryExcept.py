@@ -74,3 +74,28 @@ for line in lines:
     line=line.strip()
     hidden=hide_pii(line)
     print(line,"Hidden-->",hidden)
+
+import re
+def hide_pii(text):
+    text=re.sub(r"[a-z]+@[a-z]+\.[a-z]+","***@gmail.com",text)
+    text=re.sub(r"\d{10}","**********",text)
+    return text
+
+try:
+    f=open("day25_miniProject.txt","r")
+    lines=f.readlines()
+    f.close()
+    
+except:
+    f=open("day25_miniProject.txt","w")
+    f.write("hi\n")
+    f.write("x@y.com\n")
+    f.write("9999999999\n")
+    f.write("hi\n")
+    f.write("1111\n")
+    f.close()
+    lines=["hi","x@y.com","9999999999","hi","1111"]
+for line in lines:
+    line=line.strip()
+    hidden=hide_pii(line)
+    print(line,"Hidden-->",hidden)
