@@ -75,6 +75,10 @@ for line in lines:
     hidden=hide_pii(line)
     print(line,"Hidden-->",hidden)
 
+# Summary: The examples use try/except to handle errors, create files when
+# they are missing, and use regular expressions to mask email addresses and
+# 10-digit phone numbers before printing each line.
+
 import re
 def hide_pii(text):
     text=re.sub(r"[a-z]+@[a-z]+\.[a-z]+","***@gmail.com",text)
@@ -99,3 +103,4 @@ for line in lines:
     line=line.strip()
     hidden=hide_pii(line)
     print(line,"Hidden-->",hidden)
+
