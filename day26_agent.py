@@ -46,3 +46,16 @@ PYTHON_REQUIREMENTS = [
 # data = pd.DataFrame({"name": ["Ada", "Linus"], "score": [95, 88]})
 # high_scores = data[data["score"] >= 90]
 # average_score = data["score"].mean()  # 91.5
+
+# SciPy theory and example:
+# SciPy extends scientific computing in Python with tools for optimization,
+# integration, linear algebra, and statistical analysis. It is commonly used
+# for numerical methods and hypothesis testing in data analysis.
+#
+# Example:
+# from scipy import stats
+# group_a = [78, 82, 85, 91, 88]
+# group_b = [72, 76, 79, 83, 80]
+# result = stats.ttest_ind(group_a, group_b)
+# print(result.statistic)
+# print(result.pvalue)
