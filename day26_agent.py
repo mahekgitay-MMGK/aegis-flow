@@ -11,3 +11,14 @@ including limitations and uncertainty. The agent must protect sensitive data,
 respect access controls, and request human review before consequential actions
 or when the data or conclusions are unclear.
 """
+
+# Common Python packages for data analysis.
+PYTHON_REQUIREMENTS = [
+	"numpy",
+	"pandas",
+	"scipy",
+	"matplotlib",
+	"seaborn",
+	"scikit-learn",
+	"jupyter",
+]
