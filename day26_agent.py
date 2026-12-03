@@ -75,3 +75,21 @@ matplotlib theory and example:
 # plt.ylabel("Y-axis")
 # plt.show()
 #'''
+'''
+seaborn theory and example:
+# Seaborn is a Python data visualization library based on Matplotlib. It provides
+# a high-level interface for creating attractive and informative statistical
+# graphics. Seaborn simplifies the process of creating complex visualizations
+# by providing built-in themes, color palettes, and functions for visualizing
+# distributions, relationships, and categorical data.
+# Example:
+# import seaborn as sns
+# import matplotlib.pyplot as plt
+# tips = sns.load_dataset("tips")
+# sns.scatterplot(x="total_bill", y="tip", data=tips, hue="time")
+# plt.title("Scatter Plot of Total Bill vs Tip")
+# plt.xlabel("Total Bill")
+# plt.ylabel("Tip")
+# plt.show()
+
+'''
