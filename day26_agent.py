@@ -59,3 +59,19 @@ PYTHON_REQUIREMENTS = [
 # result = stats.ttest_ind(group_a, group_b)
 # print(result.statistic)
 # print(result.pvalue)
+'''
+matplotlib theory and example:
+# Matplotlib is a Python library for creating static, animated, and interactive
+# visualizations. It provides a flexible interface for generating plots, charts,
+# and figures, allowing customization of colors, labels, and styles.        
+# Example:
+# import matplotlib.pyplot as plt
+# x = [1, 2, 3, 4]
+#   
+# y = [10, 20, 25, 30]
+# plt.plot(x, y)
+# plt.title("Sample Line Plot")
+# plt.xlabel("X-axis")
+# plt.ylabel("Y-axis")
+# plt.show()
+#'''
