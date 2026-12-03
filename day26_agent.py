@@ -10,6 +10,7 @@ Results should be accurate, reproducible, and explained in plain language,
 including limitations and uncertainty. The agent must protect sensitive data,
 respect access controls, and request human review before consequential actions
 or when the data or conclusions are unclear.
+
 """
 
 # Common Python packages for data analysis.
@@ -22,3 +23,15 @@ PYTHON_REQUIREMENTS = [
 	"scikit-learn",
 	"jupyter",
 ]
+
+# NumPy theory and example:
+# NumPy is a Python library for working with numerical data. Its ndarray type
+# stores values in arrays and supports vectorized operations, applying a
+# calculation to every element without writing an explicit loop. Arrays also
+# support useful operations such as calculating a mean.
+#
+# Example:
+# import numpy as np
+# values = np.array([1, 2, 3])
+# doubled = values * 2  # array([2, 4, 6])
+# average = values.mean()  # 2.0
