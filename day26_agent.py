@@ -111,3 +111,17 @@ seaborn theory and example:
 "model.fit(X_train, y_train)"
 "# Make predictions on the test set"
 "y_pred = model.predict(X_test)"
+
+'''
+jupyter theory and example:
+# Jupyter is an open-source web application that allows you to create and share
+# documents containing live code, equations, visualizations, and narrative text.
+# It supports multiple programming languages, including Python, and is widely
+# used for data analysis, scientific research, and machine learning. Jupyter
+# notebooks provide an interactive environment for exploring data, running code,
+# and documenting findings in a single document.
+# Example:
+# To start a Jupyter notebook, run the following command in your terminal:
+# jupyter notebook
+
+'''
