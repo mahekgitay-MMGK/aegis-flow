@@ -35,3 +35,14 @@ PYTHON_REQUIREMENTS = [
 # values = np.array([1, 2, 3])
 # doubled = values * 2  # array([2, 4, 6])
 # average = values.mean()  # 2.0
+
+# Pandas theory and example:
+# Pandas is a Python library for organizing and analyzing tabular data. Its
+# DataFrame stores labeled rows and columns, making it easy to select, filter,
+# and summarize data. A Series represents a single labeled column.
+#
+# Example:
+# import pandas as pd
+# data = pd.DataFrame({"name": ["Ada", "Linus"], "score": [95, 88]})
+# high_scores = data[data["score"] >= 90]
+# average_score = data["score"].mean()  # 91.5
