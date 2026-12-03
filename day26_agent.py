@@ -1,6 +1,13 @@
-"""Agentic AI describes AI systems that can work toward a goal by taking actions.
+"""Requirements for a data analysis agent.
 
-An AI agent can interpret a task, plan steps, use tools, observe the results,
-and adapt its approach. Agents can have different levels of autonomy, so human
-oversight is important, especially when actions have significant consequences.
+A data analysis agent needs a clearly defined goal and access to relevant,
+authorized data. It should inspect and validate the data, handle missing or
+inconsistent values appropriately, and choose methods that fit the question.
+It may use approved tools to calculate statistics, create charts, or run models,
+while keeping a record of its steps and assumptions.
+
+Results should be accurate, reproducible, and explained in plain language,
+including limitations and uncertainty. The agent must protect sensitive data,
+respect access controls, and request human review before consequential actions
+or when the data or conclusions are unclear.
 """
