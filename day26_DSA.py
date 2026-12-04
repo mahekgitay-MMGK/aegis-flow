@@ -14,3 +14,4 @@ for line in list:
         hidden=day26_module.hide_pii(line)
         print(f"Original: {line}, PII Check: {result}, Hidden: {hidden}")
         total_spend+=0.05
+print(f"Total spend: ${total_spend:.2f}, Total saved: ${total_saved:.2f}")
