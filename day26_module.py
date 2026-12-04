@@ -18,3 +18,23 @@ used for code meant to run only in the latter case:
 	if __name__ == "__main__":
 		print("Running as a script")
 """
+import re,hashlib
+def make_hash(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+def hide_pii(text):
+    # Hide email addresses
+    text = re.sub(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b', '[EMAIL]', text)
+    # Hide phone numbers (simple pattern)
+    text = re.sub(r'\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b', '[PHONE]', text)
+    return text
+def check_pii(text):
+    # Check for email addresses
+    if re.search(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b', text):
+        return "Email pii"
+    # Check for phone numbers (simple pattern)
+    if re.search(r'\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b', text):
+        return "Phone pii"
+    else:
+        return "safe"
+
+
