@@ -15,3 +15,9 @@ for line in list:
         print(f"Original: {line}, PII Check: {result}, Hidden: {hidden}")
         total_spend+=0.05
 print(f"Total spend: ${total_spend:.2f}, Total saved: ${total_saved:.2f}")
+import day26_module
+list=["a","b","a","d","c","b"]
+seen=[]
+total_spend=0
+total_saved=0
+    
