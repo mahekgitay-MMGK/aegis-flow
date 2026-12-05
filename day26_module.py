@@ -33,7 +33,7 @@ def check_pii(text):
         return "Email pii"
     # Check for phone numbers (simple pattern)
     if re.search(r'\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b', text):
-        return "Phone pii"
+        return "Phone pii "
     else:
         return "safe"
     
