@@ -30,7 +30,7 @@ def hide_pii(text):
 def check_pii(text):
     # Check for email addresses
     if re.search(r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b', text):
-        return "Email pii "
+        return "Email pii found "
     # Check for phone numbers (simple pattern)
     if re.search(r'\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b', text):
         return "Phone pii "
