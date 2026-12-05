@@ -10,4 +10,9 @@ import hashlib,re
 def make_hash(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
-    
+def hide_pii(text):
+    # Hide email addresses
+    text = re.sub(r'[\w\.-]+@[\w\.-]+', '[EMAIL]', text)
+    # Hide phone numbers
+    text = re.sub(r'\b\d{3}[-.]?\d{3}[-.]?\d{4}\b', '[PHONE]', text)
+    return text  
