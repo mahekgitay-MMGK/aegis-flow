@@ -5,3 +5,9 @@ and it can be accessed through Python's ``__doc__`` attribute or the
 ``help()`` function.
 """
 #Example
+
+import hashlib,re
+def make_hash(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+    
