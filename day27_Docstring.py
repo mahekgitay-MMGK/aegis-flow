@@ -16,3 +16,16 @@ def hide_pii(text):
     # Hide phone numbers
     text = re.sub(r'\b\d{3}[-.]?\d{3}[-.]?\d{4}\b', '[PHONE]', text)
     return text  
+
+def check_pii(text):
+    # Check for email addresses
+    email_pattern = r'[\w\.-]+@[\w\.-]+'
+    # Check for phone numbers
+    phone_pattern = r'\b\d{3}[-.]?\d{3}[-.]?\d{4}\b'
+    
+    if re.search(email_pattern, text):
+        return "EMAIL pii FOUND "
+    elif re.search(phone_pattern, text):
+        return "PHONE pii FOUND "
+    else:
+        return " safe"
