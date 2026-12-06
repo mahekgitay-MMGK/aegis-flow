@@ -35,7 +35,8 @@ def check_pii(text):
     if re.search(r'\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b', text):
         return "Phone pii found "
     else:
-        return "safe "
+        return "safe 
+        -"
     
 
 
