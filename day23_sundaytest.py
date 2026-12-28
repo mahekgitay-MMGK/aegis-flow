@@ -4,7 +4,7 @@ def make_hash(text):
     return hashlib.sha256(text.encode()).hexdigest()
 # Hide PII
 def hide_pii(text):
-    text = re.sub(r"[a-zA-Z]+@[a-zA-Z]+\.[a-zA-Z]+", "***@gmail.com", text)
+    text = re.sub(r"[a-zA-Z]+@[a-zA-Z]+\.[a-zA-Z]+", "*********", text)
     text = re.sub(r"\d{10}", "**********", text)
     return text
 
@@ -33,7 +33,7 @@ lines=f.readlines()
 f.close()
 
 count=0
-safe_count=0
+new_count=0
 total_spend=0
 total_save=0
 seen=[]
@@ -48,11 +48,11 @@ for line in lines:
         seen.append(h)
         result = check_pii(line)
         hidden = hide_pii(line)
-        safe_count += 1
-        total_spend = safe_count * 0.05
+        new_count += 1
+        total_spend = new_count * 0.05
         print(line, "---> new spend 0.05--", result, "--Hidden", hidden)
 
 print("count", count)
-print("safe_count", safe_count)
+print("new_count", new_count)
 print("Total save", round(total_save, 2))
 print("Total spend", round(total_spend, 2))
