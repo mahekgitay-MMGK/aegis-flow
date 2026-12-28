@@ -5,3 +5,9 @@ for text, result in logs:
     if result == "Email PII" or result == "Phone PII":
         count_pii += 1
 print("Count of PII logs:",count_pii)
+
+safe_text=[]
+for text, result in logs:
+    if result == "safe":
+        safe_text.append(text)
+print("Count of safe logs:", len(safe_text))
