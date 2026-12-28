@@ -40,3 +40,4 @@ for file in files:
 help(make_hash)
 help(check_pii)
 print(check_pii.__doc__)
+
