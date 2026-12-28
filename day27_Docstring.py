@@ -11,6 +11,7 @@ def make_hash(text):
     return hashlib.sha256(text.encode()).hexdigest()
 
 def hide_pii(text):
+    """Hide email and phone number PII."""
     # Hide email addresses
     text = re.sub(r'[\w\.-]+@[\w\.-]+', '[EMAIL]', text)
     # Hide phone numbers
@@ -18,6 +19,7 @@ def hide_pii(text):
     return text  
 
 def check_pii(text):
+    """Check for email and phone number PII."""
     # Check for email addresses
     email_pattern = r'[\w\.-]+@[\w\.-]+'
     # Check for phone numbers
@@ -29,3 +31,4 @@ def check_pii(text):
         return "PHONE pii FOUND "
     else:
         return " safe"
+    
