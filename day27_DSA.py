@@ -32,3 +32,9 @@ for file in files:
 help(make_hash)
 help(check_pii)
 print(check_pii.__doc__)
+unsafe_text=[]
+for file in files:
+    if check_pii(file) != "Safe":
+        unsafe_text.append(file)
+
+print("Unsafe_text:",unsafe_text)
