@@ -16,9 +16,9 @@ def check_pii(text):
     email_pattern=r"[a-z]+@[a-z]+\.[a-z]+"
     phone_pattern=r"\d{10}"
     if re.search(email_pattern,text):
-        return "Email PII Found"
+        return "Email PII FOUND"
     elif re.search(phone_pattern,text):
-        return "phone PII FPOUND"
+        return "Phone PII FOUND"
     else:
         return "Safe"
 
@@ -39,3 +39,4 @@ for file in files:
     print("---")
 help(make_hash)
 help(check_pii)
+print(check_pii.__doc__)
