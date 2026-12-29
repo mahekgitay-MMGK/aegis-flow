@@ -10,3 +10,14 @@ while the Any type disables static type checking for that value.
 # Example
 def hiden_pii(test: str) ->str:
     return
+
+#Task 1
+def greet(name : str) ->str:
+    """Return greeting with me"""
+    return "Hi"+ name
+
+def add(a: int,b : int) -> int:
+    return a+b
+
+print(greet("Mahek"))
+print(add(2,3))
