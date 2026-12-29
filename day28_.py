@@ -1,0 +1,9 @@
+"""
+Type hints describe the expected data type of variables, parameters, and return values.
+They improve readability and help static analysis tools detect type-related errors.
+Python type hints do not enforce types at runtime; annotations can be checked and
+interpreted by tools such as IDEs and type checkers. Basic hints include int, float,
+str, bool, list, tuple, dict, and set. Use list[int], dict[str, int], Optional[T],
+Union[T, U], and Literal for more specific annotations. The any type accepts any value,
+while the Any type disables static type checking for that value.
+"""
