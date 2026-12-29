@@ -42,3 +42,10 @@ help(count_texts)
 print(count_texts.__doc__)
 
 # MINI project 2
+
+def get_safe(texts : list[str])-> list[str]:
+    "if @ is not in texts then texts is safe "
+    return len(texts) !="@"
+print(get_safe(["hello","b@text.com","hi"]))
+help(get_safe)
+print(get_safe.__doc__)
