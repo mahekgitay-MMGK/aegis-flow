@@ -23,10 +23,8 @@ print(greet("Mahek"))
 print(add(2,3))
 
 # Mini project
+def count_texts(texts: list[str]) -> int:
+    return len(texts)
 
-data=["hello","hi","b@test.com"]
 
-
-def count_texts(count: int) ->int:
-    for count in data:
-        return count
+print(count_texts(["hello", "hi", "b@test.com"]))
