@@ -21,3 +21,12 @@ def add(a: int,b : int) -> int:
 
 print(greet("Mahek"))
 print(add(2,3))
+
+# Mini project
+
+data=["hello","hi","b@test.com"]
+
+
+def count_texts(count: int) ->int:
+    for count in data:
+        return count
