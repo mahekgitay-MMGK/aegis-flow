@@ -40,3 +40,5 @@ print(is_long("hello"))
 print(is_long("b@text.com"))   
 help(count_texts)
 print(count_texts.__doc__)
+
+# MINI project 2
