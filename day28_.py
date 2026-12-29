@@ -28,3 +28,5 @@ def count_texts(texts: list[str]) -> int:
 
 
 print(count_texts(["hello", "hi", "b@test.com"]))
+
+# Task 2
