@@ -24,9 +24,19 @@ print(add(2,3))
 
 # Mini project
 def count_texts(texts: list[str]) -> int:
+    """Return the number of strings in a list."""
     return len(texts)
 
 
 print(count_texts(["hello", "hi", "b@test.com"]))
 
 # Task 2
+
+def is_long(text: str) -> bool:
+    """Return True when text contains more than five characters."""
+    return len(text) > 5
+
+print(is_long("hello"))   
+print(is_long("b@text.com"))   
+help(count_texts)
+print(count_texts.__doc__)
