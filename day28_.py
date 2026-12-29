@@ -7,3 +7,6 @@ str, bool, list, tuple, dict, and set. Use list[int], dict[str, int], Optional[T
 Union[T, U], and Literal for more specific annotations. The any type accepts any value,
 while the Any type disables static type checking for that value.
 """
+# Example
+def hiden_pii(test: str) ->str:
+    return
