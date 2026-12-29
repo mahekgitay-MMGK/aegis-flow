@@ -36,11 +36,11 @@ def is_long(text: str) -> bool:
     """Return True when text contains more than five characters."""
     return len(text) > 5
 
-print(is_long("hello"))   
-print(is_long("b@text.com"))   
-help(count_texts)
-print(count_texts.__doc__)
 
+print(is_long("hello"))
+print(is_long("hello world"))
+help(is_long)
+print(is_long.__doc__)
 # MINI project 2
 
 def get_safe(texts: list[str]) -> list[str]:
