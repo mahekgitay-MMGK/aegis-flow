@@ -24,10 +24,7 @@ if __name__=="__main__":
 
 def is_safe(texts: str) ->bool:
     "if there not @ is true otherwise false"
-    text=[]
-    for text in texts:
-        if "@" not in text:
-            return text
+    return "@" not in texts
 print(is_safe("Hello"))
 print(is_safe("b@text.com"))
 help(is_safe)
