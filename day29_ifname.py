@@ -17,3 +17,5 @@ def greet(name: str)-> str:
 if __name__=="__main__":
     print(greet("Mahek"))
     print("File run by it's-self")
+    help(greet)
+    print(greet.__doc__)
