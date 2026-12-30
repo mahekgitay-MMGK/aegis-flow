@@ -1,0 +1,10 @@
+# Theory of if __name__ == "__main__":
+#
+# Every Python file has a special variable called __name__.
+# - When the file is run directly, Python sets __name__ to "__main__".
+# - When the file is imported as a module, Python sets __name__ to its filename.
+#
+# The code inside this block runs only when the file is executed directly,
+# not when it is imported by another Python file.
+
+
