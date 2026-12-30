@@ -13,12 +13,11 @@ print(unsafe_texts(["Hello","b@text.com","hi","a@text.com"]))
 ## DSA 2nd question
 
 def first_unsafe(texts: list[str]) -> str:
-    result=[]
+    
     for text in texts:
         if "@" in text:
-            result.append(text)
-        else:
-            return ""
-    return result
+            return text
+    return ""
+            
 print(first_unsafe(["Hello","b@text.com","hi","a@text.com"]))
 print(first_unsafe(["hello","hi"]))
