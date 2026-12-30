@@ -1,0 +1,11 @@
+
+def unsafe_texts(texts: list[str]) ->list[str]:
+    """Returning unsafe texts"""
+    unsafe=[]
+    
+
+    for text in texts:
+        if "@" in text:
+            unsafe.append(text)
+    return unsafe
+print(unsafe_texts(["Hello","b@text.com","hi","a@text.com"]))
