@@ -8,3 +8,12 @@
 # not when it is imported by another Python file.
 
 
+# Example
+
+def greet(name: str)-> str:
+    """Return greeting"""
+    return "hi"+ name
+
+if __name__=="__main__":
+    print(greet("Mahek"))
+    print("File run by it's-self")
