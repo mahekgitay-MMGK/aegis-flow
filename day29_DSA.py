@@ -9,3 +9,5 @@ def unsafe_texts(texts: list[str]) ->list[str]:
             unsafe.append(text)
     return unsafe
 print(unsafe_texts(["Hello","b@text.com","hi","a@text.com"]))
+
+## DSA 2nd question
