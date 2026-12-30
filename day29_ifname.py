@@ -29,3 +29,5 @@ print(is_safe("Hello"))
 print(is_safe("b@text.com"))
 help(is_safe)
 print(is_safe.__doc__)        
+
+#mini project
