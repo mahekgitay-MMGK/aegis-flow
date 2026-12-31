@@ -75,3 +75,4 @@ if __name__ == "__main__":
     help(check_pii)
     help(hide_pii)
 print(make_hash.__doc__)
+print(hide_pii.__doc__)
