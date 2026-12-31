@@ -10,6 +10,7 @@ import hashlib
 import re
 import sqlite3
 
+
 def make_hash(text : str) -> str:
     """Return a deterministic SHA-256 hexadecimal digest for the given text."""
     return hashlib.sha256(text.encode()).hexdigest()
@@ -49,9 +50,18 @@ def process(texts : list[str]) -> None:
             result= check_pii(text)
             print(hide_pii(text),result,"Spend 0.05")
             spend=spend +0.05
-
+            save_log(hide_pii(text),result)
     print("Total save",round(save,2))
     print("Total spend",round(spend,2))
+
+def save_log(text : str, result: str) -> None:
+    """Save a text value to the application log."""
+    conn=sqlite3.connect("aegis.db")
+    cur = conn.cursor()
+    cur.execute("CREATE TABLE IF NOT EXISTS logs(text TEXT, result TEXT)")
+    cur.execute("INSERT INTO logs VALUES(?,?)",(text, result))
+    conn.commit()
+    conn.close()
 if __name__ == "__main__":
     print(make_hash("hello"))
     print(make_hash("hello"))
