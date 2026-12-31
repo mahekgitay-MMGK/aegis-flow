@@ -31,8 +31,27 @@ def check_pii(text: str) -> str:
 def hide_pii(text: str) -> str:
     """Return text with personally identifiable information hidden."""
     text=re.sub(r"[a-z]+@[a-z]+\.[a-z]+","***@***",text)
-    text=re.sun(r"\d{10}","call ************",text)
+    text=re.sub(r"\d{10}","**********",text)
     return text
+
+def process(texts : list[str]) -> None:
+    """Process a collection of text values safely."""
+    seen=[]
+    save=0
+    spend=0
+    for text in texts:
+        h=make_hash(text)
+        if h in seen:
+            print(text, "Duplicate save 0.05")
+            save=save + 0.05
+        else:
+            seen.append(h)
+            result= check_pii(text)
+            print(hide_pii(text),result,"Spend 0.05")
+            spend=spend +0.05
+
+    print("Total save",round(save,2))
+    print("Total spend",round(spend,2))
 if __name__ == "__main__":
     print(make_hash("hello"))
     print(make_hash("hello"))
@@ -41,3 +60,4 @@ if __name__ == "__main__":
     print(check_pii("call 9087654321"))
     print(hide_pii("b@text.com"))
     print(hide_pii("call 9087654321"))
+    (process(["hello","b@text.com","hello","call 9087654321"]))
