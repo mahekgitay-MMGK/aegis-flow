@@ -8,3 +8,10 @@
 
 import hashlib
 import sqlite3
+
+def make_hash(text : str) -> str:
+    """Return a deterministic SHA-256 hexadecimal digest for the given text."""
+    return hashlib.sha256(text.encode()).hexdigest()
+if __name__ == "__main__":
+    print(make_hash("Hello"))
+    print(make_hash("hello"))
