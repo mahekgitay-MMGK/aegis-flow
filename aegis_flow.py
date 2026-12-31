@@ -5,3 +5,6 @@
 # 3. Check PII
 # 4. save SQLite
 # 5. Count save and spend
+
+import hashlib
+import sqlite3
