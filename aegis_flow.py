@@ -7,6 +7,7 @@
 # 5. Count save and spend
 
 import hashlib
+import re
 import sqlite3
 
 def make_hash(text : str) -> str:
@@ -23,12 +24,20 @@ def check_pii(text: str) -> str:
             digits = digits + ch
 
     if len(digits) >= 10:
-        return "Phone PII found"
+        return "Phone PII Found"
     else:
         return "Safe"
+
+def hide_pii(text: str) -> str:
+    """Return text with personally identifiable information hidden."""
+    text=re.sub(r"[a-z]+@[a-z]+\.[a-z]+","***@***",text)
+    text=re.sun(r"\d{10}","call ************",text)
+    return text
 if __name__ == "__main__":
     print(make_hash("hello"))
     print(make_hash("hello"))
     print(check_pii("hello"))
     print(check_pii("b@text.com"))
     print(check_pii("call 9087654321"))
+    print(hide_pii("b@text.com"))
+    print(hide_pii("call 9087654321"))
