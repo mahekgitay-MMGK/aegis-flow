@@ -72,5 +72,5 @@ if __name__ == "__main__":
     print(hide_pii("call 9087654321"))
     (process(["hello","b@text.com","hello","call 9087654321"]))
     help(make_hash)
-    help(check_pii)
+    help(hide_pii)
     
