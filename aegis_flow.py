@@ -5,7 +5,7 @@
 # 3. Check PII
 # 4. save SQLite
 # 5. Count save and spend
-# This is our first version of Aegis-Flow project
+# This is our first version of Aegis-Flow project.
 
 import hashlib
 import re
@@ -78,3 +78,8 @@ if __name__ == "__main__":
 print(make_hash.__doc__)
 print(check_pii.__doc__)
 print(hide_pii.__doc__)
+
+"""
+So today day 30 we complete our first part of Aegis-Flow project.
+Now we are gonna make another version that is agent.
+"""
