@@ -19,5 +19,5 @@ def unsafe_count(texts : list[str]) -> int:
 
 if __name__ == "__main__":
     print(is_safe("Hello "))
-    print(is_safe(["hello","b@test.com","hi","a@text.com"]))
+    print(unsafe_count(["hello","b@test.com","hi","a@text.com"]))
     print(count_safe(["hello","b@test.com","hi"]))
