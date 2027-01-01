@@ -8,6 +8,16 @@ def count_safe(texts: list[str]) -> int:
             count=count+1
     return count
 
+def unsafe_count(texts : list[str]) -> int:
+    """let's count unsafe count """
+    unsafe=0
+    for text in texts:
+        if is_safe(text):
+            unsafe=unsafe+1
+    return unsafe
+
+
 if __name__ == "__main__":
     print(is_safe("Hello "))
     print(is_safe(["hello","b@test.com","hi"]))
+    print(count_safe(["hello","b@test.com","hi"]))
